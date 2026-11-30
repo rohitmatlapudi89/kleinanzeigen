@@ -78,15 +78,13 @@ starting point of every run.
 
 ### In Claude (claude.ai and the desktop app)
 
-1. Skills must be switched on for your organisation by an admin.
-2. Make a ZIP file of each skill folder you want (the folder itself, with its `SKILL.md` inside).
-3. Go to **Customize → Skills** and upload each ZIP.
+Every skill is ready to upload as a ZIP file in the [`downloads`](downloads) folder.
 
-To make all eleven ZIP files at once from a copy of this repo:
-
-```bash
-cd skills && for d in */; do zip -r "../${d%/}.zip" "$d"; done
-```
+1. Ask your Claude admin to switch on skills for your organisation, if they are not on yet.
+2. Open the [`downloads`](downloads) folder above, click the skill you want, then click the
+   **download** button (the arrow on the right).
+3. In Claude, go to **Customize → Skills** and upload the ZIP file. Do not unzip it first.
+4. Repeat for each skill you want.
 
 Admins can also provision skills for the whole organisation, so every team member has them without
 uploading anything. See Anthropic's help pages: [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
@@ -148,6 +146,7 @@ CRM) are in one table at the top of that skill. Keep it current.
 ## Repository layout
 
 ```
+downloads/           one ready-to-upload ZIP file per skill
 skills/
   <skill-name>/
     SKILL.md          the skill: when to use it, the steps, the rules
@@ -158,7 +157,9 @@ skills/
 
 ## Changing a skill
 
-- Edit the `SKILL.md` or a file in `references/`, then upload the folder again as a ZIP.
+- Edit the `SKILL.md` or a file in `references/`, then upload the skill again as a ZIP. To make the
+  ZIP, right-click the skill's folder and choose **Compress** (Mac) or **Send to → Compressed (zipped)
+  folder** (Windows). Put the new ZIP in `downloads` so everyone gets the latest version.
 - Keep the header at the top of `SKILL.md` to `name`, `description` and `metadata`; Claude reads the
   `description` to decide when to use the skill, so keep it specific.
 - `creator-criteria.md` exists in both creator skills. Change both copies together.
