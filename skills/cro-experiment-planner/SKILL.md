@@ -1,10 +1,10 @@
 ---
 name: cro-experiment-planner
-description: Finds where users drop off, reviews past experiments, inspects the pages, and turns the findings into ranked A/B test ideas, then builds a full experiment page, before-and-after mockups and an A/B Test Kit for the ones the CRO manager approves. Use whenever someone asks for new A/B test or experiment ideas, wants to improve conversion on a page, page type, funnel or category, asks why a funnel step leaks, wants a CRO or CX backlog or test roadmap, wants to prioritise experiments by effort and impact, or needs an experiment brief or test plan, even if they do not say "CRO".
+description: Finds where users drop off, reviews past experiments, inspects the pages, and proposes several A/B test candidates per page for the CRO manager to shortlist, then builds an experiment page and before-and-after mockup for every shortlisted test and an A/B Test Kit with a running plan for tests that share a page. Use whenever someone asks for new A/B test or experiment ideas, wants to improve conversion on a page, page type, funnel or category, asks why a funnel step leaks, wants a CRO or CX backlog or test roadmap, wants to prioritise experiments by effort and impact, or needs an experiment brief or test plan, even if they do not say "CRO".
 metadata:
   owner: Marketing team
   install: Upload this folder as a skill in Claude (Team or Enterprise plan)
-  version: "1.0"
+  version: "1.1"
 ---
 
 # CRO Experiment Planner
@@ -16,12 +16,17 @@ from gut feel, a competitor's site or a case study that may not transfer. This s
 team's own data, checks what was already tried, looks at the real pages, and only then proposes tests.
 Ideas from outside are used as inspiration, never as proof.
 
-Two parts, with a review in between:
+**The skill's main output is a set of test candidates the CRO manager shortlists.** A page usually
+has several things worth testing, so the skill proposes several tests per page, and the CRO manager
+picks which ones go ahead. The skill never picks for them.
 
-- **Part A, find and rank** (Steps 1–8): data → past experiments → drop-offs → shortlist → page
-  capture → page analysis → hypotheses → ranked list for review.
-- **Part B, build the tests** (Steps 9–11), only after the user says go: experiment page with
-  mockups → A/B Test Kit → experiment log.
+Two parts, with the CRO manager's shortlist in between:
+
+- **Part A, find and propose** (Steps 1–8): data → past experiments → drop-offs → pages to work on →
+  page capture → page analysis → test candidates, several per page, for the CRO manager to shortlist.
+- **Part B, build the shortlisted tests** (Steps 9–11), only for the tests the CRO manager picked:
+  one experiment page and one mockup per test → A/B Test Kit with a running plan for tests that share
+  a page → experiment log.
 
 ## Rules that hold in every run
 
@@ -43,7 +48,8 @@ Two parts, with a review in between:
 ## If the run started on its own
 
 When no one is there to answer: treat the run as "free to run" with the defaults in Step 1, do
-Steps 1–8, save the ranked list as a new file, and stop. Part B never starts without a person's go.
+Steps 1–8, save the test candidates as a new file, and stop. Part B never starts without the CRO
+manager's shortlist.
 
 ---
 
@@ -63,7 +69,7 @@ Ask in **one message**, as a numbered list, with defaults shown so the user can 
 | 6 | Which A/B testing tool, and what can it change? (copy and layout only, or flows too) | Unknown: mark effort as an estimate |
 | 7 | Any tests running now or planned? Any pages that must not be touched (legal, trust and safety, a release freeze)? | None known: check the log |
 | 8 | Dates to analyse? | Last 28 days vs the 28 days before |
-| 9 | How many ideas do you want to review? | 8–12 |
+| 9 | How many test candidates do you want to review? | 8–12 in total, at least 3 per page worked on |
 
 Write the agreed scope as a short block and show it before Step 2.
 
@@ -168,6 +174,8 @@ Pick 3 to 5 pages or page types to work on. Score each candidate:
 
 Drop any page that fails "Free to test". Say which pages were dropped and why.
 
+A page is a place to look for tests, not one test. Expect several test candidates per page in Step 8.
+
 ---
 
 ## Step 6. Capture the pages
@@ -188,6 +196,14 @@ exactly which ones.
 Record for each screenshot: URL, device and width, date and time, state, and whether a test variant
 might be showing (some pages show different versions to different users). Crop or blur personal data.
 
+**Cookie and consent layers:** decline optional cookies (use the privacy settings, never "accept
+all"). Record what the layer covers on a first visit; that is a finding for Step 7.
+
+**List what each page already does.** Before Step 7, write a short inventory per page: the main
+action and where it sits (for example a fixed button), trust signals, prices and delivery labels,
+recommendations, ad slots, log-in prompts. Check every idea in Step 8 against it, so the skill never
+proposes something the page already has.
+
 ---
 
 ## Step 7. Analyse the pages
@@ -205,14 +221,20 @@ Read `references/page-analysis-checklist.md` now. For each page:
 4. **Check page speed** with a public tool (for example PageSpeed Insights) for the mobile version of
    each page type. Slow steps are friction too.
 
-Output per page: a short list of **improvement areas**, each with: what you saw (screenshot ref),
-the data that supports it, outside evidence if any, and how sure you are (high / medium / low).
+Output per page: a list of **improvement areas**, at least 3 per page where the page allows, each
+with: what you saw (screenshot ref), the **page area** it sits in (for example "above the fold",
+"message flow", "recommendations"), the data that supports it, outside evidence if any, and how sure
+you are (high / medium / low). Each improvement area can become its own test.
 
 ---
 
-## Step 8. Write hypotheses and rank them
+## Step 8. Write the test candidates for the CRO manager
 
 ### 8.1 One hypothesis per improvement area
+
+Every improvement area from Step 7 gets its own hypothesis, so one page usually gives several test
+candidates. Check each against the page inventory from Step 6 and the "don't repeat" list from
+Step 3 before writing it.
 
 Use this exact format:
 
@@ -259,27 +281,43 @@ Place each idea in one of four groups:
 | **High impact (4–5)** | **Quick win**: do first | **Big bet**: plan carefully |
 | **Low impact (1–3)** | **Fill-in**: when there is capacity | **Avoid**: drop unless strategic |
 
-### 8.4 Show the ranked list for review
+### 8.4 Mark tests that share a page area
 
-Make a new file (a sheet or document) using the "Ranked list" template in
-`references/output-templates.md`: one row per idea, sorted Quick wins → Big bets → Fill-ins →
-Avoid, then by confidence. Include a simple effort-vs-impact chart.
+Tests on the same page can all go ahead, but two tests that change the same page area or the same
+step of the flow cannot run on the same users at the same time. Give each candidate its **page
+area** from Step 7 and mark candidates that share one, so the CRO manager sees which tests would run
+one after the other (Step 10 plans this).
 
-Then ask the user:
-"Which ideas should I build into tests? You can also change a score, merge ideas, or ask me to look
-again at a page."
+### 8.5 Show the test candidates for the CRO manager to shortlist
 
-- If they change scores or ask for more ideas: update and show the list again (repeat Step 8).
-- If they give a go on one or more ideas: go to Part B with only those.
+Make a new file (a sheet or document) using the "Test candidates" template in
+`references/output-templates.md`:
+
+- **Grouped by page**, so the CRO manager sees every test proposed for each page together.
+- Inside each page, sorted Quick wins → Big bets → Fill-ins → Avoid, then by confidence.
+- One row per test candidate: the change in one line, the short hypothesis, page area, primary metric,
+  weekly opportunity, impact, effort, group, confidence, duration, and an empty "Shortlist" column.
+- A simple effort-vs-impact chart with every candidate on it.
+- A short list of ideas left out and why (already on the page, on the "don't repeat" list, not
+  testable, needs another team first).
+
+Then stop and ask:
+"Which tests do you want on the shortlist? Pick as many as you like, including several on the same
+page. You can also change a score, merge or split ideas, or ask me to look again at a page."
+
+**Do not choose for the CRO manager.** Wait for their shortlist. If they ask for more candidates,
+change scores or merge ideas: update the file and ask again. When they give the shortlist: go to
+Part B with every test on it, and only those.
 
 ---
 
-# Part B. Build the tests (only after a go)
+# Part B. Build the shortlisted tests
 
-## Step 9. Build the experiment page and the mockups
+## Step 9. Build the experiment pages and the mockups
 
-For each approved idea, make one experiment page (a document) with the "Experiment page" template in
-`references/output-templates.md`. It contains:
+For **each test on the shortlist**, make one experiment page (a document) with the "Experiment page"
+template in `references/output-templates.md`. Three shortlisted tests on one page means three
+experiment pages. Each contains:
 
 1. **Current state**: screenshots (mobile and desktop), what the user sees and does, URL(s).
 2. **Data**: funnel numbers, segment cuts, the leak and its weekly opportunity, sources and dates.
@@ -297,10 +335,13 @@ For each approved idea, make one experiment page (a document) with the "Experime
 
 ### Mockups
 
-Build the before-and-after mockup as a **Claude artifact** (an HTML page; if the account offers a
-design artifact type, use that). For each approved idea:
+Build the mockups as a **Claude artifact** (an HTML page; if the account offers a design artifact
+type, use that). Use **one artifact per page**: one "before" screen, then one "after" screen for each
+shortlisted test on that page, side by side, so the CRO manager can compare every test on the page
+in one view. For each test:
 
-- Show **before** and **after** side by side, mobile first, desktop below if the change differs.
+- Show **before** and **after**, mobile first, desktop below if the change differs. Add a screen for
+  the next state when the change is about what happens after a tap (for example a message box).
 - "Before" redraws the relevant section of the page from the screenshot. "After" changes only what
   the variant changes. Everything else stays identical, so the difference is obvious.
 - Mark the changed element with a clear outline and a one-line label.
@@ -313,12 +354,28 @@ design artifact type, use that). For each approved idea:
 ## Step 10. Make the A/B Test Kit
 
 Make one summary (a sheet or a table in a document) with the "A/B Test Kit" template in
-`references/output-templates.md`: one row per approved test with ID, name, page type, URLs, one-line
-hypothesis, primary metric, guardrail, minimum effect, sample per variant, duration, effort, impact,
-priority, experiment page link, mockup link, owner, status ("Ready for design" by default).
+`references/output-templates.md`: one row per shortlisted test with ID, name, page type, page area,
+lane, URLs, one-line hypothesis, primary metric, guardrail, minimum effect, sample per variant,
+traffic share, duration, start and end week, effort, impact, priority, experiment page link, mockup
+link, owner, status ("Ready for design" by default).
 
-Under the table, add a suggested **running order**: which tests can run at the same time (different
-pages or audiences that do not overlap) and which must wait for each other.
+### The running plan
+
+Plan when each test runs, with the rules in `references/test-design.md` ("Several tests on one
+page"):
+
+1. **Lanes.** Put tests that change the same page area or the same step of the flow in one **lane**.
+   Tests in a lane run one after the other, highest priority first.
+2. **Lanes side by side.** Different lanes on the same page can run at the same time. Show both
+   options with their durations and recommend one:
+   - **Split traffic:** each lane gets its share of visitors (for example 50/50); results stay clean,
+     each test takes longer.
+   - **Overlap:** every visitor can be in every lane; faster, but the analyst must check that the
+     tests do not affect each other.
+3. **Durations.** Work out each test's duration from its traffic share, not the page's full traffic.
+4. **Timeline.** Show the result as a week-by-week plan: one row per lane, each test as a block with
+   start and end week. Tests on different pages run in parallel unless they share users in the same
+   journey (for example search results and the listing page): then treat them as one page.
 
 Then draft (do not send) a short handover message for the people who build tests: what is in the
 kit, what is needed from them, and open questions.
@@ -351,10 +408,12 @@ Feed the learning into the next run's Step 3.
 | The idea touches trust and safety, payments or legal text | Mark effort high and list the approval needed |
 | The app is in scope | Note that app tests often need a release; add that to effort |
 | The user asks for a test on a page already under test | Point to the running test; propose a slot after it ends |
+| An idea is already live on the page | Leave it out of the candidates; list it under "ideas left out" with the screenshot that shows it |
+| Two shortlisted tests change the same element | Same lane, run one after the other; or ask the CRO manager whether to merge them into one test with two variants |
 | The user wants ideas with no data ("just brainstorm") | Allowed: label every idea "Opinion", rank by effort only, and list the data that would raise confidence |
 
 ## Files in this skill
 
 - `references/page-analysis-checklist.md`: what to look for on each page type. Read in Step 7.
 - `references/test-design.md`: sample size, duration, effort and impact anchors, metric choice. Read in Step 8 and Step 9.
-- `references/output-templates.md`: the ranked list, experiment page, A/B Test Kit and experiment log templates. Read in Steps 8 to 11.
+- `references/output-templates.md`: the test candidates, experiment page, A/B Test Kit and experiment log templates. Read in Steps 8 to 11.

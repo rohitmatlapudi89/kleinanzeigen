@@ -51,6 +51,36 @@ Pick one and say which:
 3. Accept a larger minimum effect: make the change bolder so it can produce one.
 4. Do not A/B test: use user tests or session recordings, or ship and monitor if the risk is low.
 
+## Several tests on one page
+
+A page can carry several tests. Plan them in lanes (Step 10):
+
+- **Same lane** when two tests change the same page area or the same step of the flow (for example
+  two changes to the message button and what happens after it). They run one after the other,
+  because a visitor in both would see a mix that neither test planned.
+- **Different lanes** when the tests change different areas (for example the price block and the
+  message flow). They can run at the same time.
+
+**Two ways to run lanes at the same time:**
+
+| Option | How | Duration | Use when |
+|---|---|---|---|
+| Split traffic | Each lane gets a fixed share of visitors (50/50 for two lanes); a visitor is in one lane only | Longer: divide daily users by the share | Results must be clean, or the tests could plausibly affect each other |
+| Overlap | Every visitor can be in every lane | As if the test ran alone | Traffic is high, the areas are far apart, and the analyst checks for interaction at the end |
+
+**Duration with a traffic share:**
+
+```
+Duration (days) = (n per variant × number of variants) ÷ (eligible users per day × traffic share)
+```
+
+Worked example: n per variant 555,700, two variants = 1,111,400 users; 128,600 eligible users a day.
+- Overlap (share 100%): 1,111,400 ÷ 128,600 = 8.6 days → **2 weeks**
+- Split 50/50: 1,111,400 ÷ 64,300 = 17.3 days → **3 weeks**
+
+Recommend one option and say why. A test that would need more than 6 weeks at its share goes back to
+"When the test is too long".
+
 ## Effort anchors (1–5)
 
 | Score | Meaning |

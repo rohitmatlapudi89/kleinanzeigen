@@ -2,33 +2,39 @@
 
 Read in Steps 8 to 11. If the team has its own templates, use theirs and map these fields onto them.
 
-## 1. Ranked list (Step 8.4)
+## 1. Test candidates (Step 8.5)
 
-Title: `Experiment ideas – [scope] – [date]`
+Title: `Test candidates – [scope] – [date]`
 
-Top of the file, three lines: scope, data period, number of ideas and how many are Quick wins.
+Top of the file, three lines: scope, data period, and the number of candidates per page with how
+many are Quick wins.
+
+**One section per page.** Each section starts with one line on the page (page type, device, weekly
+users, the main leak), then a table with one row per test candidate:
 
 | Column | Example |
 |---|---|
-| ID | IDEA-07 |
-| Idea (one line) | Fixed "Message seller" button on mobile listing pages |
-| Page / page type | Listing detail, mobile web |
-| Leak it addresses | Message rate 6.0% mobile vs 8.0% desktop |
-| Weekly opportunity | ~600 messages (quarter of the gap) |
-| Hypothesis (short) | Main action always in reach → more first messages |
+| ID | IDEA-01 |
+| Change (one line) | Quick question chips above the "Message" button on mobile |
+| Page area | Message flow |
+| Shares the area with | IDEA-03 (runs before or after it) |
+| Leak it addresses | 58% of buyers who tap "Message" do not send |
+| Weekly opportunity | ~1,300 messages (quarter of the gap) |
+| Hypothesis (short) | Ready-made first questions lower the effort → more first messages |
 | Primary metric | First-message rate |
-| Guardrail | Reported conversations |
+| Guardrail | Seller reply rate; reported conversations |
 | Impact (1–5) | 4 |
 | Effort (1–5) | 2 |
 | Group | Quick win |
 | Confidence | Medium |
-| Duration estimate | 2 weeks |
-| Evidence | Funnel report Nov; screenshots S-03, S-04; no past test on this element |
+| Duration estimate | 2 weeks on full page traffic |
+| Evidence | Funnel report Nov; screenshots S-02, S-05; no past test on this element |
 | Outside evidence | [link], [date]: may not transfer because [reason] |
-| Your call | (left empty for the user: go / change / drop) |
+| Shortlist | (left empty for the CRO manager: yes / no / change) |
 
-Below the table: an effort (x) vs impact (y) chart with each idea's ID, and the four group labels.
-Then a short "Ideas left out" list with reasons (not testable, on the don't-repeat list, page under test).
+Below the tables: an effort (x) vs impact (y) chart with every candidate's ID, coloured by page, and
+the four group labels. Then a short "Ideas left out" list with reasons (already on the page, on the
+don't-repeat list, not testable, page under test, needs another team first).
 
 ## 2. Experiment page (Step 9)
 
@@ -87,13 +93,23 @@ Status: Ready for design | Owner: [name] | Date: [date]
 
 Title: `A/B Test Kit – [date]`
 
-| ID | Test | Page type | URL(s) | Hypothesis (one line) | Primary metric | Guardrail | Min. effect | Sample / variant | Duration | Effort | Impact | Priority | Experiment page | Mockup | Owner | Status |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T-01 | Fixed message button, mobile | Listing detail | [link] | Main action always in reach → more first messages | First-message rate | Reported conversations | +5% | 100,300 | 2 weeks | 2 | 4 | 1 | [link] | [link] | [name] | Ready for design |
+| ID | Test | Page type | Page area | Lane | URL(s) | Hypothesis (one line) | Primary metric | Guardrail | Min. effect | Sample / variant | Traffic share | Duration | Start week | End week | Effort | Impact | Priority | Experiment page | Mockup | Owner | Status |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T-01 | Quick question chips, mobile | Listing detail | Message flow | A | [link] | Ready-made first questions → more first messages | First-message rate | Seller reply rate | +3% | 555,700 | 50% | 3 weeks | 1 | 3 | 2 | 4 | 1 | [link] | [link] | [name] | Ready for design |
+| T-02 | Distance next to "Pickup only" | Listing detail | Above the fold | B | [link] | Buyers see how far it is → more first messages from nearby buyers | First-message rate | Page exit rate | +3% | 555,700 | 50% | 3 weeks | 1 | 3 | 3 | 4 | 2 | [link] | [link] | [name] | Ready for design |
+| T-03 | Write first, log in after | Listing detail | Message flow | A | [link] | Message kept through log-in → more logged-out buyers send | First-message rate | Spam reports | +3% | 555,700 | 50% | 3 weeks | 4 | 6 | 4 | 5 | 3 | [link] | [link] | [name] | Needs product review |
 
 Below the table:
 
-- **Running order**: which tests can run together (no shared pages or audiences) and which must wait.
+- **Running plan** (Step 10): the lanes, the traffic option chosen (split or overlap) with both
+  durations, and a week-by-week timeline:
+
+```
+Week          1   2   3   4   5   6
+Lane A        [ T-01 ......][ T-03 ......]
+Lane B        [ T-02 ......][ T-04 ......]
+```
+
 - **Needed from the team**: design, development, tracking, approvals, per test.
 - **Open questions**.
 
